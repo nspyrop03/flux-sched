@@ -352,6 +352,7 @@ void qmanager_cb_t::jobmanager_alloc_cb (flux_t *h, const flux_msg_t *msg, void 
     char *jobspec_str = NULL;
     char errbuf[80];
 
+    // 1) Unpack the message that was packed and sent from job-manager
     if (flux_msg_unpack (msg,
                          "{s:I s:i s:i s:f s:o}",
                          "id",
@@ -373,6 +374,8 @@ void qmanager_cb_t::jobmanager_alloc_cb (flux_t *h, const flux_msg_t *msg, void 
         flux_log (h, LOG_ERR, "%s: json_dumps", __FUNCTION__);
         return;
     }
+
+    // 2) Construct the new job
     job->id = id;
     job->userid = userid;
     job->t_submit = t_submit;
@@ -400,6 +403,7 @@ void qmanager_cb_t::jobmanager_alloc_cb (flux_t *h, const flux_msg_t *msg, void 
         return;
     }
 
+    // 3) Insert the job into the queue
     job->msg = flux_msg_copy (msg, true);
     auto &queue = ctx->queues.at (queue_name);
     if (queue->insert (job) < 0) {
