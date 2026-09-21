@@ -15,6 +15,7 @@
 #include <memory>
 #include <map>
 #include "resource/policies/base/dfu_match_cb.hpp"
+#include "resource/policies/dfu_match_even_id_first.hpp"
 #include "resource/policies/dfu_match_high_id_first.hpp"
 #include "resource/policies/dfu_match_low_id_first.hpp"
 #include "resource/policies/dfu_match_locality.hpp"

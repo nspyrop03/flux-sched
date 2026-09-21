@@ -128,7 +128,7 @@ OPTIONS:
                 ALL: Aware of everything.
             (default=CA).
 
-    -P, --match-policy=<low|high|lonode|hinode|lonodex|hinodex|first|firstnodex|locality|variation>
+    -P, --match-policy=<low|high|lonode|hinode|lonodex|hinodex|first|firstnodex|locality|variation|even>
             Set the resource match selection policy. Available policies are:
                 low: Select resources with low ID first
                 high: Select resources with high ID first
@@ -144,6 +144,7 @@ OPTIONS:
                 locality: Select contiguous resources first in their ID space
                 variation: Allocate resources based on performance classes.
                                 (perf_class must be set using set-property).
+                even: Select even resource IDs first, then lower IDs
                 (default=first).
 
     -F, --match-format=<simple|pretty_simple|jgf|jgf_shorthand|rlite|rv1|rv1_nosched>

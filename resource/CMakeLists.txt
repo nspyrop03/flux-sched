@@ -53,6 +53,7 @@ set(RESOURCE_HEADERS
 )
 
 add_library(resource STATIC
+    policies/dfu_match_even_id_first.cpp
     policies/dfu_match_locality.cpp
     policies/dfu_match_var_aware.cpp
     policies/dfu_match_policy_factory.cpp
