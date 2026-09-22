@@ -9,6 +9,15 @@ extern "C" {
 namespace Flux {
 namespace resource_model {
 
+std::optional<vtx_t> find_parent_vtx(vtx_t child, subsystem_t subsystem, const resource_graph_t &g) 
+{
+    for (auto [edge, end] = in_edges(child, g); edge != end; ++edge) {
+        if (g[*edge].subsystem == subsystem)
+            return source(*edge, g);
+    }
+    return std::nullopt;
+}
+
 even_id_first_t::even_id_first_t ()
 {
 }
@@ -97,17 +106,27 @@ int even_id_first_t::dom_finish_vtx (vtx_t u,
     }
 
     int64_t overall = score;
+    int64_t parity = 0;
 
     if (score == MATCH_MET) {
-        int64_t parity_bucket = (g[u].id % 2) * 100000;
-        overall = MATCH_MET + parity_bucket + g[u].id + 1;
+        std::optional<vtx_t> parent = find_parent_vtx(u, subsystem, g);
+
+        if (parent) {
+            bool parent_is_odd = (g[*parent].id % 2) != 0;
+            bool child_is_odd = (g[u].id % 2) != 0;
+
+            if (parent_is_odd != child_is_odd)
+                parity = 100000;
+        }
+
+        overall = MATCH_MET + parity + g[u].id + 1;
     }
 
     std::cerr << "[even-policy (score)]"
               << " name=" << g[u].name
               << " type=" << g[u].type
               << " id=" << g[u].id
-              << " parity_bucket= " << ((score == MATCH_MET) ? (g[u].id % 2) * 100000 : 0)
+              << " parity= " << parity
               << " score=" << overall
               << " matched=" << (score == MATCH_MET ? "yes" : "no")
               << '\n';
