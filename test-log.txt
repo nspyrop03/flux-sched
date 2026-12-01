@@ -1,0 +1,55 @@
+[even-policy (score)] name=core0 type=core id=0 parity= 0 score=2 matched=yes
+[even-policy (score)] name=core1 type=core id=1 parity= 100000 score=100003 matched=yes
+[even-policy (score)] name=core2 type=core id=2 parity= 0 score=4 matched=yes
+[even-policy (score)] name=core3 type=core id=3 parity= 100000 score=100005 matched=yes
+[even-policy (score)] name=core4 type=core id=4 parity= 0 score=6 matched=yes
+[even-policy (score)] name=core5 type=core id=5 parity= 100000 score=100007 matched=yes
+[even-policy] (selection) parent=socket0 choosing=4 type=core qualified=6
+[even-policy (score)] name=socket0 type=socket id=0 parity= 0 score=2 matched=yes
+[even-policy (score)] name=core6 type=core id=6 parity= 100000 score=100008 matched=yes
+[even-policy (score)] name=core7 type=core id=7 parity= 0 score=9 matched=yes
+[even-policy (score)] name=core8 type=core id=8 parity= 100000 score=100010 matched=yes
+[even-policy (score)] name=core9 type=core id=9 parity= 0 score=11 matched=yes
+[even-policy (score)] name=core10 type=core id=10 parity= 100000 score=100012 matched=yes
+[even-policy (score)] name=core11 type=core id=11 parity= 0 score=13 matched=yes
+[even-policy] (selection) parent=socket1 choosing=4 type=core qualified=6
+[even-policy (score)] name=socket1 type=socket id=1 parity= 100000 score=100003 matched=yes
+[even-policy] (selection) parent=node0 choosing=1 type=slot qualified=1
+[even-policy (score)] name=node0 type=node id=0 parity= 0 score=2 matched=yes
+[even-policy (score)] name=core0 type=core id=0 parity= 0 score=2 matched=yes
+[even-policy (score)] name=core1 type=core id=1 parity= 100000 score=100003 matched=yes
+[even-policy (score)] name=core2 type=core id=2 parity= 0 score=4 matched=yes
+[even-policy (score)] name=core3 type=core id=3 parity= 100000 score=100005 matched=yes
+[even-policy (score)] name=core4 type=core id=4 parity= 0 score=6 matched=yes
+[even-policy (score)] name=core5 type=core id=5 parity= 100000 score=100007 matched=yes
+[even-policy] (selection) parent=socket0 choosing=4 type=core qualified=6
+[even-policy (score)] name=socket0 type=socket id=0 parity= 100000 score=100002 matched=yes
+[even-policy (score)] name=core6 type=core id=6 parity= 100000 score=100008 matched=yes
+[even-policy (score)] name=core7 type=core id=7 parity= 0 score=9 matched=yes
+[even-policy (score)] name=core8 type=core id=8 parity= 100000 score=100010 matched=yes
+[even-policy (score)] name=core9 type=core id=9 parity= 0 score=11 matched=yes
+[even-policy (score)] name=core10 type=core id=10 parity= 100000 score=100012 matched=yes
+[even-policy (score)] name=core11 type=core id=11 parity= 0 score=13 matched=yes
+[even-policy] (selection) parent=socket1 choosing=4 type=core qualified=6
+[even-policy (score)] name=socket1 type=socket id=1 parity= 0 score=3 matched=yes
+[even-policy] (selection) parent=node1 choosing=1 type=slot qualified=1
+[even-policy (score)] name=node1 type=node id=1 parity= 100000 score=100003 matched=yes
+[even-policy (score)] name=core0 type=core id=0 parity= 0 score=2 matched=yes
+[even-policy (score)] name=core1 type=core id=1 parity= 100000 score=100003 matched=yes
+[even-policy (score)] name=core2 type=core id=2 parity= 0 score=4 matched=yes
+[even-policy (score)] name=core3 type=core id=3 parity= 100000 score=100005 matched=yes
+[even-policy (score)] name=core4 type=core id=4 parity= 0 score=6 matched=yes
+[even-policy (score)] name=core5 type=core id=5 parity= 100000 score=100007 matched=yes
+[even-policy] (selection) parent=socket0 choosing=4 type=core qualified=6
+[even-policy (score)] name=socket0 type=socket id=0 parity= 0 score=2 matched=yes
+[even-policy (score)] name=core6 type=core id=6 parity= 100000 score=100008 matched=yes
+[even-policy (score)] name=core7 type=core id=7 parity= 0 score=9 matched=yes
+[even-policy (score)] name=core8 type=core id=8 parity= 100000 score=100010 matched=yes
+[even-policy (score)] name=core9 type=core id=9 parity= 0 score=11 matched=yes
+[even-policy (score)] name=core10 type=core id=10 parity= 100000 score=100012 matched=yes
+[even-policy (score)] name=core11 type=core id=11 parity= 0 score=13 matched=yes
+[even-policy] (selection) parent=socket1 choosing=4 type=core qualified=6
+[even-policy (score)] name=socket1 type=socket id=1 parity= 100000 score=100003 matched=yes
+[even-policy] (selection) parent=node2 choosing=1 type=slot qualified=1
+[even-policy (score)] name=node2 type=node id=2 parity= 0 score=4 matched=yes
+[even-policy (score)] name=tiny-even-cluster0 type=cluster id=0 parity= 0 score=2 matched=yes
