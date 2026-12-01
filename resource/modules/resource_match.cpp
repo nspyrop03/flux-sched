@@ -17,6 +17,7 @@ extern "C" {
 }
 
 #include <cstdint>
+#include <cstdlib>
 #include <fstream>
 #include <limits>
 #include <sstream>
@@ -33,6 +34,7 @@ extern "C" {
 #include "resource/policies/dfu_match_policy_factory.hpp"
 #include "resource_match_opts.hpp"
 #include "resource/schema/perf_data.hpp"
+#include "resource/policies/dfu_match_greedy_cosched.hpp"
 #include <jansson.hpp>
 
 using namespace Flux::resource_model;
@@ -1469,6 +1471,49 @@ static int run (std::shared_ptr<resource_ctx_t> &ctx,
     int rc = -1;
     try {
         Flux::Jobspec::Jobspec j{jstr};
+
+        const auto job_attr = j.attributes.system.optional.find ("job");
+        if (job_attr != j.attributes.system.optional.end () && job_attr->second.IsMap ()) {
+            const auto name = job_attr->second["name"];
+            if (name.IsScalar () && name.Scalar () == "probe-B") {
+                const char *argv0 = j.tasks.empty () || j.tasks.front ().command.empty ()
+                                    ? "(missing)"
+                                    : j.tasks.front ().command.front ().c_str ();
+
+                flux_log (ctx->h,
+                        LOG_INFO,
+                        "cosched-probe incoming=%lld name=%s argv0=%s duration=%.1f resources=%zu",
+                        static_cast<long long> (jobid),
+                        name.Scalar ().c_str (),
+                        argv0,
+                        j.attributes.system.duration,
+                        j.resources.size ());
+
+                for (const auto &allocation : ctx->allocations) {
+                    const auto existing_job = ctx->jobs.find (allocation.first);
+                    if (existing_job == ctx->jobs.end ())
+                        continue;
+
+                    json_t *r = json_loads (existing_job->second->R.c_str (), 0, nullptr);
+                    json_t *execution = json_object_get (r, "execution");
+                    json_t *rlite = json_object_get (execution, "R_lite");
+
+                    char *text = json_is_array (rlite) ? json_dumps (rlite, JSON_COMPACT) : nullptr;
+                    flux_log (ctx->h,
+                            LOG_INFO,
+                            "cosched-probe existing_job=%llu R_lite=%s",
+                            static_cast<unsigned long long> (allocation.first),
+                            text ? text : "(unavailable)");
+
+                    std::free (text);
+                    json_decref (r);
+                }
+            }
+        }
+
+        if (auto matcher = std::dynamic_pointer_cast<greedy_cosched_t> (ctx->matcher))
+            matcher->prepare (j, *ctx->db, ctx->jobs);
+
         rc = ctx->traverser->run (j, ctx->writers, op, jobid, at);
     } catch (const Flux::Jobspec::parse_error &e) {
         errno = EINVAL;

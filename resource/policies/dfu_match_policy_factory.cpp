@@ -16,6 +16,7 @@ extern "C" {
 #include <array>
 #include <boost/algorithm/string.hpp>
 #include "resource/policies/dfu_match_policy_factory.hpp"
+#include "resource/policies/dfu_match_greedy_cosched.hpp"
 
 namespace Flux {
 namespace resource_model {
@@ -31,7 +32,8 @@ const std::map<std::string, std::string> policies =
      {"hinodex", "policy=high node_centric=true node_exclusive=true"},
      {"locality", ""},
      {"variation", ""},
-     {"even", ""}};
+     {"even", ""},
+     {"greedy-cosched", ""}};
 
 const std::vector<std::string> policy_options = {"policy",
                                                  "node_centric",
@@ -154,7 +156,10 @@ std::shared_ptr<dfu_match_cb_t> create_match_cb (const std::string &policy_reque
         if (policy_requested == "even") {
             matcher = std::make_shared<even_id_first_t> ();
         }
-
+        if (policy_requested == "greedy-cosched") {
+            return std::make_shared<greedy_cosched_t> ();
+        }
+        
         if (parse_bool_match_options ("high", policy)) {
             std::shared_ptr<high_first_t> ptr = std::make_shared<high_first_t> ();
             if (parse_bool_match_options ("node_centric", policy)) {
