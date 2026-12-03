@@ -4,6 +4,8 @@ extern "C" {
 #endif
 }
 
+#include <array>
+#include <string_view>
 #include "resource/policies/dfu_match_greedy_cosched.hpp"
 
 namespace Flux {
@@ -22,9 +24,16 @@ static constexpr int neutral_speedup = 100;
 static constexpr int best_speedup = 110;
 
 // We have to do everything with integers...
-static constexpr int speedup[2][2] = {
-    {100, 90},
-    {110, 100},
+static constexpr std::array<std::string_view, 4> app_names{
+    "job-a", "job-b", "job-c", "job-d",
+};
+
+// Rows are incoming apps. Columns are existing apps.
+static constexpr int speedup[app_names.size ()][app_names.size ()] = {
+    {100,  90, 105,  95}, // incoming A
+    {110,  90,  95, 105}, // incoming B
+    { 85, 115, 100,  95}, // incoming C
+    { 92,  88, 103, 100}, // incoming D
 };
 
 // Function to map the app name to its speedup row
@@ -37,10 +46,12 @@ static std::optional<std::size_t> get_app_index (const Flux::Jobspec::Jobspec &j
     const auto name = job->second["name"];
     if (!name.IsScalar ())
         return std::nullopt;
-    if (name.Scalar () == "job-a")
-        return 0;
-    if (name.Scalar () == "job-b")
-        return 1;
+
+    const std::string_view app{name.Scalar ()};
+    for (std::size_t i = 0; i < app_names.size (); ++i) {
+        if (app == app_names[i])
+            return i;
+    }
     return std::nullopt;
 }
 
